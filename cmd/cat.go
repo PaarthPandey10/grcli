@@ -38,10 +38,10 @@ fresh pull. Cache diagnostics go to stderr so stdout stays pipe-clean.
 
 Examples:
   # Print the artifact from a remote registry
-grcli cat --repository myorg/my-controls
+  grcli cat --repository myorg/my-controls
 
   # Pipe into yq
-grcli cat --repository myorg/my-controls | yq '.title'
+  grcli cat --repository myorg/my-controls | yq '.title'
 
   # From a local 'publish --dry-run' output, one file out of several
   grcli cat --source ./grcli-out --version 1.0.0 --file controls.yaml`,
@@ -54,7 +54,7 @@ grcli cat --repository myorg/my-controls | yq '.title'
 	flags.String(flagSource, "", "OCI image layout directory (mutually exclusive with --url and --repository)")
 	flags.String(flagURL, defaultURL, "grc.store base URL (discovers the registry)")
 	flags.String(flagRepository, "", "repository path within the registry (requires --url)")
-	flags.String(flagVersion, latestArtifactVersion, "artifact version to print (default: latest published version for remote repositories)")
+	flags.String(flagVersion, latestArtifactVersion, "artifact version to print; resolves the latest published version for remote repositories")
 	flags.String(flagFile, "", "print the artifact only if it has this file name")
 	flags.Bool(flagNoCache, false, "bypass the local artifact cache for this run; set cache-enabled: false in config to disable it durably")
 

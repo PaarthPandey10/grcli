@@ -76,6 +76,7 @@ func resolveBundle(ctx context.Context, v *viper.Viper, diag io.Writer) (b *bund
 		if err != nil {
 			return nil, "", err
 		}
+		v.Set(flagVersion, version)
 	}
 
 	// The latest-version metadata lookup above happens before this point. For a
